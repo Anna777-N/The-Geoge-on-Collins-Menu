@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The George on Collins | Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --bg-card: #222222;
+            --bg-card-alt: #2a2a2a;
+            --gold: #c9a84c;
+            --gold-light: #d4b65a;
+            --gold-muted: #8a7a3a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-muted: #888;
+            --border-gold: #8a7a3a;
+            --olive: #6b6b2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 140px 0 80px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .hero .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-muted);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .hero .address {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .hero .motto {
+            border-left: 3px solid var(--gold);
+            padding-left: 20px;
+            font-style: italic;
+            color: var(--text-muted);
+            margin: 30px 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0 30px;
+            border-top: 2px solid var(--gold);
+            padding-top: 40px;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature .icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .feature h3 {
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .open-info {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .open-info h3 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .open-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .menu-section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--gold-muted);
+            color: #fff;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 4px 12px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* ===== MENU GRID ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .menu-card .card-header {
+            background: var(--bg-card-alt);
+            padding: 15px 20px;
+        }
+
+        .menu-card .card-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        /* ===== MENU TABLE ===== */
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .menu-table tr {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .menu-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .menu-table td {
+            padding: 14px 20px;
+            vertical-align: top;
+        }
+
+        .menu-table .item-name {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .menu-table .item-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .menu-table .item-dietary {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        .menu-table .item-price {
+            text-align: right;
+            white-space: nowrap;
+            color: var(--text-primary);
+            font-weight: 400;
+            min-width: 60px;
+        }
+
+        /* ===== SIDES BOX ===== */
+        .sides-box {
+            background: rgba(107, 107, 42, 0.3);
+            border: 1px solid rgba(107, 107, 42, 0.5);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-top: 20px;
+        }
+
+        .sides-box strong {
+            color: var(--text-primary);
+        }
+
+        .sides-box span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== MEDIUM PLATES SINGLE TABLE ===== */
+        .full-width-table {
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 30px;
+        }
+
+        /* ===== HIGHLIGHT COLUMNS ===== */
+        .highlight-cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .highlight-col {
+            text-align: center;
+        }
+
+        .highlight-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .highlight-col p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ===== BANQUET CARDS ===== */
+        .banquet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .banquet-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .banquet-card .card-top {
+            background: var(--bg-card-alt);
+            height: 8px;
+        }
+
+        .banquet-card .card-body {
+            padding: 25px;
+        }
+
+        .banquet-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .banquet-card .min-people {
+            font-style: italic;
+            color: var(--gold-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .banquet-card ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .banquet-card ul li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .banquet-card ul li strong {
+            color: var(--text-primary);
+        }
+
+        .banquet-card .upgrades {
+            font-style: italic;
+            color: var(--gold-muted);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* ===== SPECIAL EXPERIENCES ===== */
+        .special-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+        }
+
+        .special-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .special-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .special-card .price-tag {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .special-card ul {
+            list-style: disc;
+            padding-left: 18px;
+        }
+
+        .special-card ul li {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+        }
+
+        .special-card .add-ons {
+            font-style: italic;
+            color: var(--gold-muted);
+            font-size: 0.83rem;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .special-card .sub-heading {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 10px 0 5px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== WINE TABLE ===== */
+        .wine-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .wine-table tr {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .wine-table td {
+            padding: 12px 15px;
+            vertical-align: top;
+        }
+
+        .wine-table .wine-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .wine-table .wine-region {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .wine-table .wine-price {
+            text-align: right;
+            white-space: nowrap;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            min-width: 50px;
+        }
+
+        /* ===== SPIRITS TABLE ===== */
+        .spirits-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .spirits-table tr {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .spirits-table td {
+            padding: 12px 15px;
+            vertical-align: top;
+        }
+
+        .spirits-table .spirit-type {
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            min-width: 120px;
+        }
+
+        .spirits-table .spirit-brands {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== HAPPY HOUR BOX ===== */
+        .happy-hour-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .happy-hour-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .happy-hour-box .hh-times {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .happy-hour-box .hh-category {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 10px 0 4px;
+        }
+
+        .happy-hour-box .hh-items {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== VISIT SECTION ===== */
+        .visit-section {
+            padding: 70px 0 40px;
+        }
+
+        .visit-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+        }
+
+        .visit-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .visit-stat .big-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text-primary);
+        }
+
+        .visit-stat .stat-label {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .visit-stat .stat-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .contact-card {
+            background: rgba(60, 40, 10, 0.3);
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .contact-card .contact-icon {
+            margin-right: 8px;
+        }
+
+        .contact-card .heritage {
+            font-style: italic;
+            color: var(--gold-muted);
+            margin-top: 15px;
+        }
+
+        .notes-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .notes-card ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .notes-card ul li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .dietary-key h4 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .dietary-key p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            border-top: 2px solid var(--gold);
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer .motto {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        footer .footer-line {
+            color: var(--gold-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .menu-grid, .banquet-grid, .visit-grid, .features,
+            .highlight-cols, .visit-stats { grid-template-columns: 1fr; }
+            .special-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 10px; }
+            nav a { font-size: 0.7rem; }
+        }
+
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="container">
+        <div class="logo">The George on Collins</div>
+        <ul>
+            <li><a href="#food">Food</a></li>
+            <li><a href="#banquet">Banquet</a></li>
+            <li><a href="#special">Specials</a></li>
+            <li><a href="#cocktails">Cocktails</a></li>
+            <li><a href="#wine">Wine</a></li>
+            <li><a href="#spirits">Spirits</a></li>
+            <li><a href="#visit">Visit</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <h1>The George on Collins</h1>
+        <p class="subtitle">Modern Asian Cuisine | Cocktail Bar &amp; Event Venue</p>
+        <p class="address">162&ndash;168 Collins Street, Melbourne CBD | Heritage Georges Building</p>
+        <div class="motto">"Quod facimus, Valde facimus" &mdash; What we do, we do well</div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="icon">&#127836;</div>
+                <h3>Food Menu</h3>
+                <p>Snacks, small, medium &amp; large plates crafted with bold Asian flavours</p>
+            </div>
+            <div class="feature">
+                <div class="icon">&#127870;</div>
+                <h3>Banquet Menus</h3>
+                <p>Shared dining experiences from $55 &mdash; perfect for groups &amp; celebrations</p>
+            </div>
+            <div class="feature">
+                <div class="icon">&#127864;</div>
+                <h3>Cocktail Bar</h3>
+                <p>Signature cocktails, curated wines, spirits &amp; Happy Hour specials</p>
+            </div>
+        </div>
+
+        <div class="open-info">
+            <h3>&#128205; Open Tue&ndash;Sun</h3>
+            <p>12pm &ndash; Late | (03) 9663 7226 | thegeorgeoncollins.com.au</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SNACKS & SMALL PLATES ========== -->
+<section class="menu-section" id="food">
+    <div class="container">
+        <span class="section-badge">Food Menu</span>
+        <h2 class="section-title">Snacks &amp; Small Plates</h2>
+
+        <div class="menu-grid">
+            <!-- Snacks -->
+            <div class="menu-card">
+                <div class="card-header"><h3>Snacks</h3></div>
+                <table class="menu-table">
+                    <tr>
+                        <td><span class="item-name">Edamame</span> <span class="item-desc">&mdash; salt, cajun mixed spices, crispy curry leaf</span> <span class="item-dietary">(V, NF, DF, GF, SY)</span></td>
+                        <td class="item-price">$11</td>
+                    </tr>
+                    <tr>
+                        <td><span class="item-name">Natural Oysters</span> (6) <span class="item-desc">&mdash; green talay mignonette</span> <span class="item-dietary">(GF, NF, DF, SF)</span></td>
+                        <td class="item-price">$36</td>
+                    </tr>
+                    <tr>
+                        <td><span class="item-name">Burrata</span> <span class="item-desc">&mdash; tomatoes, capsicum and chilli jam, chinese donut</span> <span class="item-dietary">(NF, VEG)</span></td>
+                        <td class="item-price">$23</td>
+                    </tr>
+                    <tr>
+                        <td><span class="item-name">Prawn Toast</span> (5) <span class="item-desc">&mdash; green talay mayonnaise, herb salad</span> <span class="item-dietary">(NF, SY, SF)</span></td>
+                        <td class="item-price">$25</td>
+                    </tr>
+                    <tr>
+                        <td><span class="item-name">Hanoi Pork Spring Rolls</span> (2) <span class="item-desc">&mdash; vermicelli, wood ear mushroom, fermented chilli nuoc cham</span> <span class="item-dietary">(NF, DF, SY, SF)</span></td>
+                        <td class="item-price">$13</td>
+                    </tr>
+                    <tr>
+                        <td><span class="item-name">Roasted Bone Marrow</span> <span class="item-desc">&mdash; macadamia satay, roti, fresh coriander, chilli</span> <span class="item-dietary">(DF, SF)</span></td>
+                        <td class="item-price">$23</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Small Plates -->
+            <div>
+                <!-- Dumplings -->
+                <div class="menu-card" style="margin-bottom: 25px;">
+                    <div class="card-header"><h3>Small Plates &mdash; Dumplings</h3></div>
+                    <table class="menu-table">
+                        <tr>
+                            <td><span class="item-name">Prawn &amp; Ginger</span> <span class="item-desc">&mdash; XO Sauce, scallions, garlic</span> <span class="item-dietary">(NF, SY, SF)</span></td>
+                            <td class="item-price">$22</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Green Vegetable</span> <span class="item-desc">&mdash; lemongrass sichuan sauce, peanuts</span> <span class="item-dietary">(V, DF, SY)</span></td>
+                            <td class="item-price">$20</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Bao -->
+                <div class="menu-card" style="margin-bottom: 25px;">
+                    <div class="card-header"><h3>Small Plates &mdash; Bao</h3></div>
+                    <table class="menu-table">
+                        <tr>
+                            <td><span class="item-name">Fried Green Tomato</span> <span class="item-desc">&mdash; chilli dressing, coleslaw</span> <span class="item-dietary">(SY, VEG, NF)</span></td>
+                            <td class="item-price">$10</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Sticky Fried Chicken</span> <span class="item-desc">&mdash; chilli remoulade, slaw</span> <span class="item-dietary">(NF, SF, SY)</span></td>
+                            <td class="item-price">$12</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Pork Belly</span> <span class="item-desc">&mdash; hoisin, pickled red cabbage, spiced mayo</span> <span class="item-dietary">(SY, NF)</span></td>
+                            <td class="item-price">$12</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Sides -->
+                <div class="sides-box">
+                    <strong>Sides:</strong> <span>Jasmine Rice $5 | Roti &mdash; peanut satay sauce $9 | Wok Tossed Greens $15 | Roasted Sesame Miso Salad $18</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MEDIUM PLATES ========== -->
+<section class="menu-section">
+    <div class="container">
+        <span class="section-badge">Food Menu</span>
+        <h2 class="section-title">Medium Plates</h2>
+
+        <div class="full-width-table">
+            <table class="menu-table">
+                <tr>
+                    <td><span class="item-name">Kingfish Ceviche</span> <span class="item-desc">&mdash; avocado &amp; watermelon salsa, green talay, black sesame cracker</span> <span class="item-dietary">(DF, GF, NF, SF)</span></td>
+                    <td class="item-price">$32</td>
+                </tr>
+                <tr>
+                    <td><span class="item-name">Tuna Tartare</span> <span class="item-desc">&mdash; wild rice, egg yolk, prawn cracker</span> <span class="item-dietary">(NF, DF, SF, SY)</span></td>
+                    <td class="item-price">$28</td>
+                </tr>
+                <tr>
+                    <td><span class="item-name">Salt &amp; Vinegar Calamari</span> <span class="item-desc">&mdash; crispy shallots, garlic, lime, mayonnaise</span> <span class="item-dietary">(GF, SF, NF, DF)</span></td>
+                    <td class="item-price">$29</td>
+                </tr>
+                <tr>
+                    <td><span class="item-name">Sticky Mekhong Lamb Ribs</span> (4) <span class="item-desc">&mdash; mekhong Thai whiskey, shallots, garlic, herbs</span> <span class="item-dietary">(NF, DF, SY)</span></td>
+                    <td class="item-price">$32</td>
+                </tr>
+                <tr>
+                    <td><span class="item-name">Sambal Spiced Chicken Wings</span> <span class="item-desc">&mdash; caramelised onions, chilli, scallions, shallots</span> <span class="item-dietary">(SY, NF, DF)</span></td>
+                    <td class="item-price">$28</td>
+                </tr>
+                <tr>
+                    <td><span class="item-name">Roasted Cauliflower</span> <span class="item-desc">&mdash; tamarind caramel, crispy garnish, spring onion, chilli</span> <span class="item-dietary">(GF, DF, SF)</span></td>
+                    <td class="item-price">$24</td>
+                </tr>
+                <tr>
+                    <td><span class="item-name">Seared Beef Salad</span> <span class="item-desc">&mdash; green papaya, cucumber, shiso, nam jim</span> <span class="item-dietary">(NF, DF, GF, SF)</span></td>
+                    <td class="item-price">$24</td>
+                </tr>
+                <tr>
+                    <td><span class="item-name">Seafood Fried Rice</span> <span class="item-desc">&mdash; prawns, scallops, chilli sambal, tobiko</span> <span class="item-dietary">(SF, GF, SY, NF)</span></td>
+                    <td class="item-price">$32</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="highlight-cols">
+            <div class="highlight-col">
+                <h4>From the Sea</h4>
+                <p>Kingfish Ceviche, Tuna Tartare, Salt &amp; Vinegar Calamari, Seafood Fried Rice</p>
+            </div>
+            <div class="highlight-col">
+                <h4>Bold &amp; Spiced</h4>
+                <p>Sambal Chicken Wings, Sticky Mekhong Lamb Ribs, Roasted Cauliflower with tamarind</p>
+            </div>
+            <div class="highlight-col">
+                <h4>Light &amp; Fresh</h4>
+                <p>Seared Beef Salad with green papaya, cucumber, shiso &amp; nam jim dressing</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== LARGE PLATES ========== -->
+<section class="menu-section">
+    <div class="container">
+        <span class="section-badge">Food Menu</span>
+        <h2 class="section-title">Large Plates</h2>
+
+        <div class="menu-grid">
+            <!-- Noodles & Rice + Curries -->
+            <div>
+                <h3 class="category-title">Noodles &amp; Rice</h3>
+                <div class="menu-card" style="margin-bottom: 30px;">
+                    <table class="menu-table">
+                        <tr>
+                            <td><span class="item-name">Tiger Prawn Pad Thai</span> <span class="item-desc">&mdash; egg, tofu, tamarind, garlic chives, peanuts</span> <span class="item-dietary">(GF, DF, SY, SF)</span></td>
+                            <td class="item-price">$38</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Vegetarian Pad Thai</span> <span class="item-desc">&mdash; egg, tofu, peppers, crispy garlic, chilli, peanuts</span> <span class="item-dietary">(GF, DF, SY, VEG)</span></td>
+                            <td class="item-price">$33</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Wagyu Beef Stir Fry Noodle</span> <span class="item-desc">&mdash; egg noodle, snow peas, capsicum, alfalfa, oyster sauce</span> <span class="item-dietary">(NF, DF)</span></td>
+                            <td class="item-price">$36</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="category-title">Curries</h3>
+                <div class="menu-card">
+                    <table class="menu-table">
+                        <tr>
+                            <td><span class="item-name">Wild Mushroom Jungle Curry</span> <span class="item-desc">&mdash; charred baby corn, Thai basil, green peppercorn</span> <span class="item-dietary">(NF, SY, SF)</span></td>
+                            <td class="item-price">$32</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Yellow Tofu Curry</span> <span class="item-desc">&mdash; tofu, eggplant, sweet potato, taro crisps, pickled onion</span> <span class="item-dietary">(V, DF, GF, NF, SY)</span></td>
+                            <td class="item-price">$34</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Green Chicken Curry</span> <span class="item-desc">&mdash; Dutch carrot, kipfler potato, Thai basil</span> <span class="item-dietary">(GF, NF, DF, SF)</span></td>
+                            <td class="item-price">$38</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mains + Premium Cuts -->
+            <div>
+                <h3 class="category-title">Mains</h3>
+                <div class="menu-card" style="margin-bottom: 30px;">
+                    <table class="menu-table">
+                        <tr>
+                            <td><span class="item-name">Crispy Barramundi</span> <span class="item-desc">&mdash; red curry sauce, grapes, crispy Thai basil, coconut cream</span> <span class="item-dietary">(GF, DF, NF, SF)</span></td>
+                            <td class="item-price">$42</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">Pork Belly</span> (3) <span class="item-desc">&mdash; Viet slaw, caramel, black vinegar</span> <span class="item-dietary">(NF, DF, GF, SY, SF)</span></td>
+                            <td class="item-price">$36</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="category-title">Premium Cuts</h3>
+                <div class="menu-card" style="margin-bottom: 25px;">
+                    <table class="menu-table">
+                        <tr>
+                            <td><span class="item-name">300g Angus Scotch Fillet</span> <span class="item-desc">&mdash; nam jim jaew, cooked medium rare</span> <span class="item-dietary">(GF, DF, SY, SF)</span></td>
+                            <td class="item-price">$65</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-name">500g Chargrilled Pork Tomahawk</span> <span class="item-desc">&mdash; lemongrass XO, long beans, Vietnamese mint</span> <span class="item-dietary">(NF, DF, SY, SF)</span></td>
+                            <td class="item-price">$68</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="sides-box">
+                    <strong>Sides:</strong> <span>Jasmine Rice $5 | Roti &mdash; peanut satay sauce $9 | Wok Tossed Greens $15 | Roasted Sesame Miso Salad $18</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== BANQUET MENUS ========== -->
+<section class="menu-section" id="banquet">
+    <div class="container">
+        <span class="section-badge">Shared Dining</span>
+        <h2 class="section-title">Banquet Menus</h2>
+        <p class="section-subtitle">All banquets are shared-style dining. Groups of 10+ for lunch (Mon&ndash;Fri) and 8+ for dinner are required to dine on a banquet menu.</p>
+
+        <div class="banquet-grid">
+            <div class="banquet-card">
+                <div class="card-top"></div>
+                <div class="card-body">
+                    <h3>$55 Lunch Banquet</h3>
+                    <p class="min-people">Minimum 2 people</p>
+                    <ul>
+                        <li><strong>Entrees:</strong> Prawn &amp; Ginger Dumplings | Hanoi Pork Spring Rolls | Bao Bun sticky fried chicken</li>
+                        <li><strong>Mains:</strong> Black Pepper Wagyu | Green Chicken Curry</li>
+                        <li><strong>Sides:</strong> Roti | Jasmine Rice</li>
+                    </ul>
+                    <p class="upgrades">Add-ons: Kingfish Ceviche +$5 | Crispy Pork Belly +$10 | Mini Golden G +$8</p>
+                </div>
+            </div>
+
+            <div class="banquet-card">
+                <div class="card-top"></div>
+                <div class="card-body">
+                    <h3>$79 Banquet</h3>
+                    <p class="min-people">Minimum 2 people</p>
+                    <ul>
+                        <li>Betel Leaf miso cured salmon, apple, tobiko roe</li>
+                        <li>Prawn &amp; Ginger Dumplings XO Sauce</li>
+                        <li>Sticky Mekhong Lamb Ribs</li>
+                        <li>Yellow Curry tofu, eggplant, sweet potato</li>
+                        <li>Pork Belly Viet slaw | Sichuan Chicken Stir Fry</li>
+                        <li>Jasmine Rice | <strong>Golden G</strong> dessert</li>
+                    </ul>
+                    <p class="upgrades">Upgrades: Oysters +$36 | Kingfish Ceviche +$5pp | Crispy Barramundi +$10pp | Angus Scotch Fillet +$15pp (min. 4)</p>
+                </div>
+            </div>
+
+            <div class="banquet-card">
+                <div class="card-top"></div>
+                <div class="card-body">
+                    <h3>$89 Banquet</h3>
+                    <p class="min-people">Minimum 2 people</p>
+                    <ul>
+                        <li>Betel Leaf dragon fruit, pickled ginger</li>
+                        <li>Sticky Mekhong Lamb Ribs | Prawn Toast</li>
+                        <li>Kingfish Ceviche</li>
+                        <li>Green Chicken Curry | Pork Belly | Black Pepper Wagyu</li>
+                        <li>Roti | Jasmine Rice | <strong>Golden G</strong> dessert</li>
+                    </ul>
+                    <p class="upgrades">Upgrades: Oysters +$36 | Crispy Barramundi +$10pp | Angus Scotch Fillet +$15pp (min. 4)</p>
+                </div>
+            </div>
+
+            <div class="banquet-card">
+                <div class="card-top"></div>
+                <div class="card-body">
+                    <h3>$109 Banquet</h3>
+                    <p class="min-people">Minimum 4 people</p>
+                    <ul>
+                        <li>Betel Leaf dragon fruit | Sticky Mekhong Lamb Ribs</li>
+                        <li>Prawn Toast | Burrata | Tuna Tartare</li>
+                        <li>Green Chicken Curry | 300g Angus Scotch Fillet</li>
+                        <li>Pork Belly | Fermented Chilli &amp; Lime Chicken Stir Fry</li>
+                        <li>Roti | Jasmine Rice | <strong>Golden G</strong> dessert</li>
+                    </ul>
+                    <p class="upgrades">Upgrades: Oysters +$36 | Crispy Barramundi +$10pp</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SPECIAL EXPERIENCES ========== -->
+<section class="menu-section" id="special">
+    <div class="container">
+        <span class="section-badge">Special Experiences</span>
+        <h2 class="section-title">Pre-Theatre, Bottomless Brunch &amp; Bites</h2>
+
+        <div class="special-grid">
+            <!-- Pre-Theatre -->
+            <div class="special-card">
+                <h3>Pre-Theatre Banquet</h3>
+                <p class="price-tag">$69 per person</p>
+                <ul>
+                    <li>Dragon Fruit Betel Leaf</li>
+                    <li>Prawn Toast</li>
+                    <li>Mekhong Braised Lamb Ribs</li>
+                    <li>Sichuan Chicken Stir Fry</li>
+                    <li><strong>Your choice of curry:</strong> Green Chicken Curry <em>or</em> Yellow Tofu Curry</li>
+                    <li>Steamed Jasmine Rice | Roti with peanut satay</li>
+                </ul>
+                <p class="add-ons">Add-ons: Kingfish Ceviche +$5pp | Pork Belly +$10pp | Mini Golden G +$8pp</p>
+            </div>
+
+            <!-- Bottomless Brunch -->
+            <div class="special-card">
+                <h3>Bottomless Brunch</h3>
+                <p class="price-tag">$89 per person</p>
+                <p class="sub-heading">To Eat:</p>
+                <ul>
+                    <li>Build-Your-Own Bao Bun Platter &mdash; Sticky Fried Chicken | Taro Cake mushroom, sweet chilli | Chickpea, Potato &amp; Cauliflower Curry | Chicken &amp; Bamboo Stir Fry | Jasmine Rice</li>
+                </ul>
+                <p class="sub-heading">To Drink (bottomless):</p>
+                <ul>
+                    <li>Jungle Bird | Pornstar Martini | Cosmopolitan | Yuzushu Spritz | Chandon Garden Spritz | Club Spritz | Mimosa | Prosecco | Semillon Sauvignon Blanc | Shiraz | Carlton Draught | Jetty Road Pale Ale</li>
+                </ul>
+                <p class="add-ons">Add-ons: Kingfish Ceviche +$5pp | Pork Belly +$10pp | Roti +$3.50pp | Natural Oysters (6) +$36<br><br><em>10% surcharge on Sundays</em></p>
+            </div>
+
+            <!-- Bites -->
+            <div class="special-card">
+                <h3>Bites Menu</h3>
+                <p class="price-tag">Available 3pm&ndash;5pm Daily</p>
+                <table class="menu-table" style="margin: 0 -20px; width: calc(100% + 40px);">
+                    <tr><td><span class="item-name">Natural Oysters</span> (6) <span class="item-desc">&mdash; green talay mignonette</span></td><td class="item-price">$36</td></tr>
+                    <tr><td><span class="item-name">Burrata</span> <span class="item-desc">&mdash; tomatoes, capsicum chilli jam, chinese donut</span></td><td class="item-price">$23</td></tr>
+                    <tr><td><span class="item-name">Hanoi Pork Spring Rolls</span> (2)</td><td class="item-price">$13</td></tr>
+                    <tr><td><span class="item-name">Sticky Mekhong Lamb Ribs</span></td><td class="item-price">$32</td></tr>
+                    <tr><td><span class="item-name">Sambal Spiced Chicken Wings</span></td><td class="item-price">$28</td></tr>
+                    <tr><td><span class="item-name">Kingfish Ceviche</span></td><td class="item-price">$32</td></tr>
+                    <tr><td><span class="item-name">Vegetarian Spring Rolls</span> (6)</td><td class="item-price">$18</td></tr>
+                    <tr><td><span class="item-name">Salt &amp; Vinegar Calamari</span></td><td class="item-price">$29</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SIGNATURE & HOUSE COCKTAILS ========== -->
+<section class="menu-section" id="cocktails">
+    <div class="container">
+        <span class="section-badge">Drinks Menu</span>
+        <h2 class="section-title">Signature &amp; House Cocktails</h2>
+
+        <div class="menu-grid">
+            <!-- Signature Cocktails -->
+            <div class="menu-card">
+                <div class="card-header"><h3>Signature Cocktails</h3></div>
+                <table class="menu-table">
+                    <tr><td><span class="item-name">One Night in Paris</span> <span class="item-desc">&mdash; Vodka, passionfruit liqueur, white chocolate, grapefruit</span></td><td class="item-price">$26</td></tr>
+                    <tr><td><span class="item-name">Georges Gimlet</span> <span class="item-desc">&mdash; Fords Gin, acidified lime cordial, grapefruit bitters</span></td><td class="item-price">$26</td></tr>
+                    <tr><td><span class="item-name">Calamansi Sour</span> <span class="item-desc">&mdash; Bacardi Carta Blanca, Lillet Blanc, lime, Calamansi Syrup</span></td><td class="item-price">$25</td></tr>
+                    <tr><td><span class="item-name">Toreador</span> <span class="item-desc">&mdash; Hibiscus Infused Herradura Tequila, apricot brandy, lime</span></td><td class="item-price">$25</td></tr>
+                    <tr><td><span class="item-name">Georges Martini</span> <span class="item-desc">&mdash; Fords Gin, Cinzano 1757 Dry, pickle brine, pickled onion</span></td><td class="item-price">$26</td></tr>
+                    <tr><td><span class="item-name">Numbing Sun</span> <span class="item-desc">&mdash; Herradura Plata &amp; Reposado Tequila, chargrilled pineapple olio</span></td><td class="item-price">$26</td></tr>
+                    <tr><td><span class="item-name">Rhubarb Highball</span> <span class="item-desc">&mdash; Fords Gin, rhubarb &amp; vanilla tea syrup, Singha Soda</span></td><td class="item-price">$22</td></tr>
+                    <tr><td><span class="item-name">Yuzushu Spritz</span> <span class="item-desc">&mdash; Chiyomusubi Yuzushu, Vodka, grapefruit, elderflower</span></td><td class="item-price">$22</td></tr>
+                    <tr><td><span class="item-name">Long Room Iced Tea</span> <span class="item-desc">&mdash; Jack Daniels, tropical bubble tea syrup, smoked lapsang tea</span></td><td class="item-price">$22</td></tr>
+                </table>
+            </div>
+
+            <!-- House Cocktails + Spritz + Mocktails -->
+            <div>
+                <div class="menu-card" style="margin-bottom: 25px;">
+                    <div class="card-header"><h3>House Cocktails &mdash; $25&ndash;$28</h3></div>
+                    <div style="padding: 15px 20px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;">
+                        <ul style="list-style: disc; padding-left: 18px;">
+                            <li>Margarita (Classic, Tommy's, Spicy or Passionfruit) $25</li>
+                            <li>Mojito $25 | Espresso Martini $25</li>
+                            <li>Southside $25 | Pornstar Martini $25</li>
+                            <li>French Martini $25 | Charlie Chaplin $25</li>
+                            <li>Long Island Iced Tea $26 | Old Fashioned $26</li>
+                            <li>Negroni $25 | Cosmopolitan $25</li>
+                            <li>Martini from $28</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="menu-card" style="margin-bottom: 25px;">
+                    <div class="card-header"><h3>Spritz</h3></div>
+                    <div style="padding: 15px 20px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;">
+                        <ul style="list-style: disc; padding-left: 18px;">
+                            <li>Aperol Spritz $22 | Hugo Spritz $22</li>
+                            <li>Campari Spritz $22 | Grapefruit Spritz $20</li>
+                            <li>Chandon Garden Spritz $18 / bottle $60</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header"><h3>Mocktails &mdash; $16 each</h3></div>
+                    <div style="padding: 15px 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                        Berry Whispers | Elderflower Highball | Palm Springs
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== WINE, BUBBLES & BEER ========== -->
+<section class="menu-section" id="wine">
+    <div class="container">
+        <span class="section-badge">Drinks Menu</span>
+        <h2 class="section-title">Wine, Bubbles &amp; Beer</h2>
+
+        <div class="menu-grid">
+            <!-- Left Column -->
+            <div>
+                <h3 class="category-title">Bubbles &amp; Champagne</h3>
+                <div class="menu-card" style="margin-bottom: 30px;">
+                    <table class="wine-table">
+                        <tr><td><span class="wine-name">NV Alpha Box &amp; Dice Prosecco</span>, <span class="wine-region">McLaren Vale</span></td><td class="wine-price">$15</td><td class="wine-price">$75</td></tr>
+                        <tr><td><span class="wine-name">NV Chandon Brut</span>, <span class="wine-region">Yarra Valley</span></td><td class="wine-price">$17</td><td class="wine-price">$80</td></tr>
+                        <tr><td><span class="wine-name">NV Chandon Brut Ros&eacute;</span>, <span class="wine-region">Yarra Valley</span></td><td class="wine-price">$17</td><td class="wine-price">$80</td></tr>
+                        <tr><td><span class="wine-name">NV Mo&euml;t &amp; Chandon Imp&eacute;rial</span></td><td class="wine-price">$33</td><td class="wine-price">$145</td></tr>
+                        <tr><td><span class="wine-name">NV Veuve Clicquot Yellow Label Brut</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$220</td></tr>
+                        <tr><td><span class="wine-name">2015 Dom P&eacute;rignon</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$650</td></tr>
+                        <tr><td><span class="wine-name">NV Armand de Brignac Ace of Spades</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$950</td></tr>
+                    </table>
+                </div>
+
+                <h3 class="category-title">White Wine &mdash; from $16 glass</h3>
+                <div class="menu-card">
+                    <table class="wine-table">
+                        <tr><td><span class="wine-name">2024 Rileys Old Vine Riesling</span>, <span class="wine-region">Eden Valley SA</span></td><td class="wine-price">$16</td><td class="wine-price">$75</td></tr>
+                        <tr><td><span class="wine-name">2024 Leeuwin Estate Siblings Sauvignon Blanc</span>, <span class="wine-region">Margaret River WA</span></td><td class="wine-price">$16</td><td class="wine-price">$75</td></tr>
+                        <tr><td><span class="wine-name">2023 Maretti Pinot Grigio DOC</span>, <span class="wine-region">Friuli Italy</span></td><td class="wine-price">$16</td><td class="wine-price">$75</td></tr>
+                        <tr><td><span class="wine-name">2023 Famille Hugel Gentil</span>, <span class="wine-region">Alsace France</span></td><td class="wine-price">$18</td><td class="wine-price">$85</td></tr>
+                        <tr><td><span class="wine-name">2023 Coeur des Sages Chardonnay</span>, <span class="wine-region">Macon Burgundy France</span></td><td class="wine-price">$18</td><td class="wine-price">$85</td></tr>
+                        <tr><td><span class="wine-name">2023 Shaw &amp; Smith M3 Chardonnay</span>, <span class="wine-region">Adelaide Hills SA</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$149</td></tr>
+                        <tr><td><span class="wine-name">2023 Domaine de la Jolive Sancerre</span>, <span class="wine-region">Loire Valley France</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$125</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <h3 class="category-title">Ros&eacute; &amp; Orange Wine</h3>
+                <div class="menu-card" style="margin-bottom: 30px;">
+                    <table class="wine-table">
+                        <tr><td><span class="wine-name">2023 Hillbilly Pinot Noir</span>, <span class="wine-region">Adelaide Hills SA</span></td><td class="wine-price">$15</td><td class="wine-price">$75</td></tr>
+                        <tr><td><span class="wine-name">2024 Minuty Ros&eacute;</span>, <span class="wine-region">Provence France</span></td><td class="wine-price">$18</td><td class="wine-price">$85</td></tr>
+                        <tr><td><span class="wine-name">2023 Chateau D'esclans 'Whispering Angel'</span>, <span class="wine-region">Provence France</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$120</td></tr>
+                        <tr><td><span class="wine-name">2023 Minuty 'Prestige' Ros&eacute;</span>, <span class="wine-region">Provence France</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$125</td></tr>
+                    </table>
+                </div>
+
+                <h3 class="category-title">Red Wine &mdash; from $17 glass</h3>
+                <div class="menu-card" style="margin-bottom: 30px;">
+                    <table class="wine-table">
+                        <tr><td><span class="wine-name">2022 Flint &amp; Velvet Pinot Noir</span>, <span class="wine-region">Tamar Valley TAS</span></td><td class="wine-price">$17</td><td class="wine-price">$75</td></tr>
+                        <tr><td><span class="wine-name">2018 Muriel Reserva Tempranillo</span>, <span class="wine-region">Rioja Spain</span></td><td class="wine-price">$18</td><td class="wine-price">$85</td></tr>
+                        <tr><td><span class="wine-name">2022 Jim Barry The Atherley Malbec</span>, <span class="wine-region">Clare Valley SA</span></td><td class="wine-price">$17</td><td class="wine-price">$75</td></tr>
+                        <tr><td><span class="wine-name">2020 Small Gully Mr Black Shiraz</span>, <span class="wine-region">Barossa Valley SA</span></td><td class="wine-price">$18</td><td class="wine-price">$85</td></tr>
+                        <tr><td><span class="wine-name">2021 Rockford Basket Press Shiraz</span>, <span class="wine-region">Barossa Valley SA</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$220</td></tr>
+                        <tr><td><span class="wine-name">2014 Penfolds Grange Bin 95</span>, <span class="wine-region">Barossa Valley SA</span></td><td class="wine-price">&mdash;</td><td class="wine-price">$1,600</td></tr>
+                    </table>
+                </div>
+
+                <h3 class="category-title">Beer</h3>
+                <div class="menu-card">
+                    <div style="padding: 15px 20px; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.8;">
+                        <p><strong style="color: var(--text-primary);">Asian Beers:</strong> Singha 330ml $10 | 333 Beer 330ml $10 | Beerlao Lager 330ml $10 | Beerlao Dark Lager 330ml $10</p>
+                        <p style="margin-top:10px;"><strong style="color: var(--text-primary);">On Tap:</strong> Carlton Draught 425ml $13 | Jetty Road Pale Ale 425ml $13 | Great Northern Super Crisp $15 | Balter XPA $15 | Peroni $15 | Asahi Super Dry $17</p>
+                        <p style="margin-top:10px;"><strong style="color: var(--text-primary);">Craft Bottles:</strong> Kaiju Krush Tropical Pale $14 | Jetty Road IPA $15 | 3 Ravens Juicy IPA $16 | Hawkers Pilsner $13</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SPIRITS, HAPPY HOUR & DESSERTS ========== -->
+<section class="menu-section" id="spirits">
+    <div class="container">
+        <span class="section-badge">Drinks Menu</span>
+        <h2 class="section-title">Spirits, Happy Hour &amp; Desserts</h2>
+
+        <div class="menu-grid">
+            <!-- Spirits -->
+            <div>
+                <h3 class="category-title">Spirits</h3>
+                <div class="menu-card">
+                    <table class="spirits-table">
+                        <tr><td class="spirit-type">Vodka <span style="font-weight:300;">from $16</span></td><td class="spirit-brands">Absolut Citron, Absolut Vanilla, Archie Rose Native, Belvedere, Grey Goose, Ketel One</td></tr>
+                        <tr><td class="spirit-type">Gin <span style="font-weight:300;">from $15</span></td><td class="spirit-brands">Fords, Bombay Sapphire, Four Pillars Rare Dry, Hendricks, Monkey 47, Tanqueray, Gin Mare</td></tr>
+                        <tr><td class="spirit-type">Tequila <span style="font-weight:300;">from $15</span></td><td class="spirit-brands">Herradura Plata, Don Julio Blanco, Patron Silver, Clase Azul, Don Julio 1942 $45, Patron El Alto $45</td></tr>
+                        <tr><td class="spirit-type">Rum <span style="font-weight:300;">from $14</span></td><td class="spirit-brands">Bacardi Blanca, Diplomatico $19, Ron Zacapa Centenario 23, Plantation Pineapple</td></tr>
+                        <tr><td class="spirit-type">Scotch <span style="font-weight:300;">from $15</span></td><td class="spirit-brands">Glenfiddich 12yr, Macallan Sherry Cask 12yr, Balvenie 12yr Double Wood, Laphroaig 10yr, Lagavulin 8yr, Johnnie Walker Blue Label $40</td></tr>
+                        <tr><td class="spirit-type">Japanese Whisky</td><td class="spirit-brands">Hibiki Harmony Blend $35 | Nikka from the Barrel $18 | Shinobu Oak Finish $25</td></tr>
+                        <tr><td class="spirit-type">Bourbon <span style="font-weight:300;">from $14</span></td><td class="spirit-brands">Jim Beam, Makers Mark, Woodford Reserve, Wild Turkey 101</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Happy Hour + Desserts -->
+            <div>
+                <div class="happy-hour-box" style="margin-bottom: 25px;">
+                    <h3>Happy Hour &#127867;</h3>
+                    <p class="hh-times">Tuesday&ndash;Friday 3&ndash;6pm | Sunday 3&ndash;5pm</p>
+                    <p class="hh-category">$15 Cocktails:</p>
+                    <p class="hh-items">Aperol Spritz | Espresso Martini | Grapefruit Spritz</p>
+                    <p class="hh-category">$9 Wine &amp; Beer:</p>
+                    <p class="hh-items">Prosecco | Chandon Brut | Semillon Sauvignon Blanc | Shiraz | Mountain Goat Lager | Jetty Road Pale Ale</p>
+                    <p class="hh-category">$9 Spirits:</p>
+                    <p class="hh-items">Fords Gin | Dewar's 12 | Old Forester Bourbon | Bacardi White Rum | Herradura Plata | Vodka</p>
+                </div>
+
+                <h3 class="category-title">Desserts</h3>
+                <div class="menu-card">
+                    <table class="menu-table">
+                        <tr><td><span class="item-name">Matcha &amp; Strawberry Semifreddo</span> <span class="item-desc">&mdash; strawberry coulis, matcha crumble</span> <span class="item-dietary">(NF, contains gelatine)</span></td><td class="item-price">$20</td></tr>
+                        <tr><td><span class="item-name">Golden G</span> <span class="item-desc">&mdash; vanilla &amp; salted caramel semifreddo, peanuts, cocoa nibs, caramel mousse</span> <span class="item-dietary">(GF)</span></td><td class="item-price">$20</td></tr>
+                        <tr><td><span class="item-name">Chocolate Ganache</span> <span class="item-desc">&mdash; Vietnamese coffee, coconut pops, hazelnut</span> <span class="item-dietary">(GF)</span></td><td class="item-price">$18</td></tr>
+                        <tr><td><span class="item-name">Silken Tofu Cheesecake</span> <span class="item-desc">&mdash; orange granita, ginger tuile</span> <span class="item-dietary">(NF)</span></td><td class="item-price">$18</td></tr>
+                        <tr><td><span class="item-name">Sorbet</span> <span class="item-desc">&mdash; mandarin, lychee or pandan</span> <span class="item-dietary">(V, GF, DF, NF)</span></td><td class="item-price">$9</td></tr>
+                        <tr><td><span class="item-name">Georges Affogato</span> <span class="item-desc">&mdash; Crema Cafe, whipped cream, chocolate pearls</span></td><td class="item-price">$16</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== VISIT US ========== -->
+<section class="visit-section" id="visit">
+    <div class="container">
+        <h2>Visit Us</h2>
+
+        <div class="visit-stats">
+            <div class="visit-stat">
+                <div class="big-num">162</div>
+                <div class="stat-label">Collins Street</div>
+                <div class="stat-desc">Melbourne CBD, 3000</div>
+            </div>
+            <div class="visit-stat">
+                <div class="big-num">6</div>
+                <div class="stat-label">Days Open</div>
+                <div class="stat-desc">Tuesday&ndash;Sunday | Monday Closed</div>
+            </div>
+            <div class="visit-stat">
+                <div class="big-num">12pm</div>
+                <div class="stat-label">Opens Daily</div>
+                <div class="stat-desc">Tuesday through Sunday, until Late</div>
+            </div>
+        </div>
+
+        <div class="visit-grid">
+            <div class="contact-card">
+                <h3>Contact &amp; Reservations</h3>
+                <p><span class="contact-icon">&#128222;</span> (03) 9663 7226</p>
+                <p><span class="contact-icon">&#9993;</span> info@thegeorgeoncollins.com.au</p>
+                <p><span class="contact-icon">&#127760;</span> thegeorgeoncollins.com.au</p>
+                <p><span class="contact-icon">&#128205;</span> 162&ndash;168 Collins Street, Melbourne 3000</p>
+                <p class="heritage">Heritage Georges Building, Melbourne CBD</p>
+            </div>
+
+            <div class="notes-card">
+                <h3>Important Notes</h3>
+                <ul>
+                    <li>10% surcharge on Sundays</li>
+                    <li>15% surcharge on Public Holidays</li>
+                    <li>No split bills</li>
+                    <li>Groups of 10+ for lunch (Mon&ndash;Fri) and 8+ for dinner are required to dine on a banquet menu</li>
+                </ul>
+
+                <div class="dietary-key">
+                    <h4>Dietary Key</h4>
+                    <p>(V) Vegan | (VEG) Vegetarian | (GF) Gluten Free | (DF) Dairy Free | (NF) Nut Free | (SF) Contains Shellfish/Seafood | (SY) Contains Soy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p class="motto"><em>"Quod facimus, Valde facimus"</em> &mdash; What we do, we do well</p>
+        <p class="footer-line">The George on Collins | Modern Asian Cuisine | Heritage Georges Building, Melbourne</p>
+    </div>
+</footer>
+
+</body>
+</html>
